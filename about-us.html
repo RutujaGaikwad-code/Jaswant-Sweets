@@ -22,68 +22,261 @@
   <link rel="stylesheet" href="plugins/select2/dist/css/select2.min.css">
   <link rel="stylesheet" href="plugins/chikery-icon/style.css">
   <link rel="stylesheet" href="css/style.css">
+
+  <style>
+     /* HEADER LAYOUT */
+            .header,
+            .header--default,
+            .header--mobile {
+                box-sizing: border-box;
+                width: 100%;
+                z-index: 1000;
+            }
+
+            .header--default {
+                background: #f9f2ea;
+                box-shadow: 0 2px 8px rgba(70, 50, 20, .06);
+                position: relative;
+            }
+
+            .header__center {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                max-width: 1200px;
+                margin: 0 auto;
+                height: 70px;
+                padding: 0 32px;
+                background: inherit;
+                gap: 0;
+            }
+
+            /* Nav: Left and Right */
+            .header__navigation.left,
+            .header__navigation.right {
+                display: flex;
+                flex: 1 1 0%;
+            }
+
+            .header__navigation.left {
+                justify-content: flex-start;
+            }
+
+            .header__navigation.right {
+                justify-content: flex-end;
+            }
+
+            /* MENU ITEMS */
+            .menu {
+                display: flex;
+                align-items: center;
+                gap: 28px;
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                height: 70px;
+            }
+
+            .menu li {
+                position: relative;
+                display: flex;
+                align-items: center;
+                height: 70px;
+                /* Consistent item height */
+            }
+
+            .menu a {
+                display: flex;
+                align-items: center;
+                color: #41260e;
+                font-size: 16px;
+                font-weight: 500;
+                text-decoration: none;
+                height: 70px;
+                padding: 0 18px;
+                border-radius: 8px;
+                transition: background 0.14s, color 0.14s;
+                box-sizing: border-box;
+            }
+
+           
+
+            /* SUBMENU DROPDOWN */
+            .menu .sub-menu {
+                display: none;
+                position: absolute;
+                left: 0;
+                top: 70px;
+                min-width: 180px;
+                background: #e6d6c5;
+                border-radius: 10px;
+                box-shadow: 0 4px 16px rgba(80, 45, 0, 0.09);
+                padding: 2px 0;
+                z-index: 10;
+            }
+
+            .menu li.menu-item-has-children:hover .sub-menu,
+            .menu li.menu-item-has-children:focus-within .sub-menu {
+                display: block;
+            }
+
+            .menu .sub-menu li {
+                height: auto;
+            }
+
+            .menu .sub-menu li a {
+                color: #41260e;
+                padding: 2px 12px;
+                border-radius: 5px;
+                font-size: 15px;
+                font-weight: 400;
+                height: 38px;
+                transition: background 0.13s, color 0.13s;
+            }
+
+            .menu .sub-menu li a:hover {
+                background: #ffe7c4;
+                color: #d05e19;
+            }
+
+            /* LOGO CENTERED WITH RESPONSIVE SPACE */
+            .header__logo {
+                flex: 0 0 auto;
+                margin: 0 38px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .header__logo img {
+                height: 46px;
+                display: block;
+            }
+
+            /* Remove list markers everywhere */
+            ul,
+            li {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            /* =========== Responsive =========== */
+            @media (max-width: 991px) {
+                .header__center {
+                    max-width: 100%;
+                    padding: 0 12px;
+                    height: 56px;
+                }
+
+                .header--default {
+                    display: none;
+                }
+
+                .header--mobile {
+                    display: block;
+                }
+            }
+
+            @media (max-width: 600px) {
+                .header__center {
+                    padding: 0 8px;
+                }
+
+                .header__logo {
+                    margin: 0 12px;
+                }
+
+                .menu {
+                    gap: 12px;
+                }
+
+                .menu a {
+                    font-size: 15px;
+                    padding: 0 10px;
+                }
+            }
+  </style>
 </head>
 <body>
   <header class="header header--default" data-sticky="true">
-  
-  <div class="header__center">
-    <nav class="header__navigation left">
-      <ul class="menu">
-        <li class="current-menu-item menu-item-has-children"><a href="home.html">Home</a><span class="sub-toggle"><i class="fa fa-angle-down"></i></span>
-        </li>
-        <li class="menu-item-has-children"><a href="sweets.html">Products</a><span class="sub-toggle"><i class="fa fa-angle-down"></i></span>
-          <ul class="sub-menu">
-            <li><a href="sweets.html">Sweets</a></li>
-                <li><a href="namkeen.html">Namkeen</a></li>
-                <li><a href="snacks.html">Snacks</a></li>
-                <li><a href="diwali-faral.html">Diwali Faral</a></li>
-                <li><a href="gift.html">Gift Boxes</a></li>
-                <!-- <li><a href="snack-boxes.html">Snack Boxes</a></li> -->
-            
-          </ul>
-        </li>
-        <li><a href="about-us.html">About Us</a>
-        </li>
-      </ul>
-    </nav>
-    <div class="header__logo"><a class="ps-logo" href="home.html"><img src="img/Jaswant_old_logo.png" alt=""></a></div>
-    <nav class="header__navigation right">
-      <ul class="menu">
-        <li class="current-menu-item menu-item-has-children"><a href="gift.html">Corporate Gifting</a><span class="sub-toggle"><i class="fa fa-angle-down"></i></span>
-         
-        <li class="menu-item-has-children"><a href="blog.html">News</a><span class="sub-toggle"><i class="fa fa-angle-down"></i></span>
-          <ul class="sub-menu">
-            <li><a href="news.html">News</a>
+    
+        <div class="header__center">
+          <nav class="header__navigation left">
+            <ul class="menu">
+              <li class="current-menu-item menu-item-has-children"><a href="home.html">Home</a><span class="sub-toggle"><i class="fa fa-angle-down"></i></span>
+              </li>
+              <li class="menu-item-has-children"><a href="sweets.html">Products</a><span class="sub-toggle"><i class="fa fa-angle-down"></i></span>
+                <ul class="sub-menu">
+                  <li><a href="sweets.html">Sweets</a></li>
+                      <li><a href="namkeen.html">Namkeen</a></li>
+                      <li><a href="snacks.html">Snacks</a></li>
+                      <li><a href="diwali-faral.html">Diwali Faral</a></li>
+                  
+                </ul>
+              </li>
+              <li><a href="about-us.html">About Us</a>
+              </li>
+            </ul>
+          </nav>
+          <div class="header__logo"><a class="ps-logo" href="home.html"><img src="img/Jaswant_old_logo.png" alt=""></a></div>
+          <nav class="header__navigation right">
+            <ul class="menu">
+              <li class="current-menu-item menu-item-has-children"><a href="gift.html">Corporate Gifting</a><span class="sub-toggle"><i class="fa fa-angle-down"></i></span>
+               
+              <li class="current-menu-item menu-item-has-children"><a href="news.html">News</a><span class="sub-toggle"><i class="fa fa-angle-down"></i></span>
+                
+              </li>
+              <li><a href="contact-us.html">Contact Us</a>
+              </li>
+            </ul>
+          </nav>
+      
+      </header>
+      <header class="header header--mobile" data-sticky="false">
+        <div class="header__content">
+          <div class="header__left">
+            <a class="ps-toggle--sidebar" href="#navigation-mobile"><i class="fa fa-bars"></i></a>
+          </div>
+          <div class="header__center">
+            <a class="ps-logo" href="#"><img src="img/Jaswant_old_logo.png" alt=""></a>
+          </div>
+          <div class="header__right">
+            <div class="header__actions"><a href="#"></a></div>
+          </div>
+        </div>
+      </header>
+      
+      
+      
+      <div class="ps-panel--sidebar" id="navigation-mobile">
+        <div class="ps-panel__header" style="position: relative;">
+          <h3>Menu</h3>
+          <!-- Close button -->
+          <a class="ps-toggle--sidebar" href="#navigation-mobile" style="position: absolute; right: 15px; top: 10px; font-size: 28px; text-decoration: none;">&times;</a>
+        </div>
+        <div class="ps-panel__content">
+          <ul class="menu--mobile">
+            <li class="current-menu-item menu-item-has-children"><a href="home.html">Home</a>
             </li>
-            <li><a href="blog.html">Blog</a>
+            <li class="menu-item-has-children"><a href="sweets.html">Products</a><span class="sub-toggle"></span>
+              <ul class="sub-menu">
+                
+                      <li><a href="sweets.html">Sweets</a></li>
+                      <li><a href="namkeen.html">Namkeen</a></li>
+                      <li><a href="snacks.html">Snacks</a></li>
+                      <li><a href="diwali-faral.html">Diwali Faral</a></li>
+              </ul>
             </li>
-            
+            <li><a href="about-us.html">About</a></li>
+            <li class="menu-item-has-children"><a href="gift.html">Corporate Gifting</a>
+            <li class="menu-item-has-children"><a href="news.html">News</a>
+              
+            </li>
+            <li><a href="contact-us.html">Contact</a></li>
           </ul>
-        </li>
-        <li><a href="contact-us.html">Contact Us</a>
-        </li>
-      </ul>
-    </nav>
-
-</header>
-<header class="header header--mobile" data-sticky="false">
-  <div class="header__content">
-    <div class="header__left">
-      <a class="ps-toggle--sidebar" href="#navigation-mobile"><i class="fa fa-bars"></i></a>
-    </div>
-    <div class="header__center">
-      <a class="ps-logo" href="#"><img src="img/Jaswant_old_logo.png" alt=""></a>
-    </div>
-    <div class="header__right">
-      <div class="header__actions"><a href="#"><i class="fa fa-heart-o"></i></a></div>
-    </div>
-  </div>
-</header>
-    
-    
-    
-   
-    
+        </div>
+      </div>
     <!--include search-sidebar-->
     <div class="ps-page--about">
       <div class="ps-hero bg--cover" data-background="img/hero/shop-hero.png">
@@ -158,6 +351,8 @@
           .ps-section__image {
             display: none !important;
           }
+
+          
         }
       </style>
       
